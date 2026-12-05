@@ -32,6 +32,7 @@
   --c-travacco: #10b981;
   --c-qepik: #fd6e08;
   --c-hoffman: #c8102e;
+  --c-fasile: #c6782f;
   --display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
   --body: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -264,11 +265,50 @@ footer { padding-block: 0 40px; color: var(--muted); font-size: 14px; display: f
 
       <div class="tl" aria-label="Showreel timeline">
         <div class="tl-head">
-          <span class="eyebrow"><span lang="en">Showreel · 9 clips</span><span lang="az">Şouril · 9 klip</span></span>
-          <span class="mono" style="color:var(--muted)">05:05:00</span>
+          <span class="eyebrow"><span lang="en">Showreel · 10 clips</span><span lang="az">Şouril · 10 klip</span></span>
+          <span class="mono" style="color:var(--muted)">06:07:00</span>
         </div>
         <div class="ruler" id="ruler"></div>
         <div class="track" id="track"></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="fasile-title">
+      <div class="cases">
+        <!-- Fasilə -->
+        <article class="case wide" id="fasile" style="--c: var(--c-fasile)">
+          <div class="player h">
+            <video src="media/fasile-plan.mp4" poster="media/fasile-plan.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <div class="desc-col">
+              <span class="tag eyebrow">Fasilə · <span lang="en">course project, plan explainer</span><span lang="az">kurs layihəsi, plan izah videosu</span></span>
+              <h3 id="fasile-title"><span lang="en">A cup that fills up in seven days</span><span lang="az">Yeddi gündə dolan fincan</span></h3>
+              <p class="desc">
+                <span lang="en">A one-minute explainer of a 7-day Instagram and TikTok launch plan for Fasilə, a new café next to a university (a marketing course project: 300 AZN budget, an 18–30 audience). A glass cup carries the film: it fills one step a day while that day's Instagram and TikTok posts turn over beside it, is full on opening day, then splits into five coloured layers that are the budget, adding up to exactly 300 AZN.</span>
+                <span lang="az">Universitetin yanında açılan Fasilə kafesi üçün 7 günlük Instagram və TikTok açılış planının bir dəqiqəlik izah videosu (marketinq kurs layihəsi: 300 AZN büdcə, 18–30 yaş auditoriya). Filmi şüşə fincan daşıyır: yanında günün Instagram və TikTok paylaşımları dəyişdikcə hər gün bir pillə dolur, açılış günü tam dolur, sonra büdcəni göstərən beş rəngli qata bölünür, cəmi düz 300 AZN.</span>
+              </p>
+              <dl class="specs">
+                <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1920×1080</dd></div>
+                <div><dt>FPS</dt><dd>30</dd></div>
+                <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>1:02</dd></div>
+              </dl>
+            </div>
+            <div class="side-col">
+              <ul class="did">
+                <li><span lang="en">Purpose</span><span lang="az">Məqsəd</span><span><span lang="en">Turn a plan table (7 days × 2 platforms, budget, targets) into something a class takes in at one viewing; handed in as a bonus to the written plan.</span><span lang="az">Plan cədvəlini (7 gün × 2 platforma, büdcə, hədəflər) bir baxışda anlaşılan videoya çevirmək; yazılı plana bonus kimi təqdim olunub.</span></span></li>
+                <li><span lang="en">Voice</span><span lang="az">Səs</span><span><span lang="en">My own Azerbaijani voice-over, recorded in one phone take: cleaned, cut into lines, two slips fixed by splicing in the corrected word, checked by transcribing it back. Every scene lands on its word.</span><span lang="az">Öz səsimlə azərbaycanca səsləndirmə, telefonda bir dəfəyə yazılıb: təmizlənib, sətirlərə bölünüb, iki səhv düzgün deyilən sözlə əvəzlənib, geri mətnə çevrilərək yoxlanıb. Hər səhnə öz sözünə düşür.</span></span></li>
+                <li><span lang="en">Sound</span><span lang="az">Effektlər</span><span><span lang="en">No music on purpose: pours, clicks and a ding on the opening, stepping back under the voice.</span><span lang="az">Qəsdən musiqisiz: tökülmə, klik və açılışda "ding" səsi, danışığın altında səssizləşir.</span></span></li>
+                <li><span lang="en">Render</span><span lang="az">Render</span><span><span lang="en">1,860 frames drawn at 2x with Playwright, motion blur from subframes, encoded with FFmpeg.</span><span lang="az">1 860 kadr 2x ölçüdə Playwright ilə çəkilib, hərəkət bulanıqlığı ara kadrlardan, FFmpeg ilə yığılıb.</span></span></li>
+              </ul>
+              <div class="stack"><span>SVG</span><span>HTML/CSS</span><span>Python audio</span><span>faster-whisper</span><span>Playwright</span><span>FFmpeg</span></div>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -737,6 +777,7 @@ footer { padding-block: 0 40px; color: var(--muted); font-size: 14px; display: f
 
   // --- timeline (real clip lengths, seconds) ---
   const clips = [
+    { id: 'fasile', name: 'Fasilə', len: 62, c: 'var(--c-fasile)', img: 'media/fasile-plan.jpg' },
     { id: 'hoffman', name: 'Hoffman Co', len: 44, c: 'var(--c-hoffman)', img: 'media/hoffman-co-vip.jpg' },
     { id: 'auksion-baki', name: 'Auksiondan Bakıya', len: 22, c: 'var(--c-qepik)', img: 'media/qepiyeqepik-auksion-baki.jpg' },
     { id: 'qepiyeqepik', name: 'qəpiyəqəpik', len: 26, c: 'var(--c-qepik)', img: 'media/qepiyeqepik-faralar.jpg' },
