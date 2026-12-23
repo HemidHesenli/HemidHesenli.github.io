@@ -33,6 +33,7 @@
   --c-qepik: #fd6e08;
   --c-hoffman: #c8102e;
   --c-fasile: #c6782f;
+  --c-pashare: #a9814f;
   --display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
   --body: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -265,11 +266,46 @@ footer { padding-block: 0 40px; color: var(--muted); font-size: 14px; display: f
 
       <div class="tl" aria-label="Showreel timeline">
         <div class="tl-head">
-          <span class="eyebrow"><span lang="en">Showreel · 12 clips</span><span lang="az">Şouril · 12 klip</span></span>
-          <span class="mono" style="color:var(--muted)">07:17:00</span>
+          <span class="eyebrow"><span lang="en">Showreel · 13 clips</span><span lang="az">Şouril · 13 klip</span></span>
+          <span class="mono" style="color:var(--muted)">07:47:00</span>
         </div>
         <div class="ruler" id="ruler"></div>
         <div class="track" id="track"></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="bir-isiq-title">
+      <div class="cases">
+        <!-- PASHA Real Estate · Bir işıq -->
+        <article class="case" id="bir-isiq" style="--c: var(--c-pashare)">
+          <div class="player v">
+            <video src="media/pasha-bir-isiq.mp4" poster="media/pasha-bir-isiq.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">PASHA Real Estate · <span lang="en">spec film</span><span lang="az">spec iş</span></span>
+            <h3 id="bir-isiq-title"><span lang="en">One light</span><span lang="az">Bir işıq</span></h3>
+            <p class="desc">
+              <span lang="en">A 30-second spec Reels for Crescent Residences in Baku, my own initiative, not commissioned by the brand. One day of sunlight crosses the home, from the living room at dawn to the tower at dusk, and the light itself writes the facts: the corridor door opens and "163 rezidensiya" lights up on the ceiling, the sun climbs the bedroom wall until it reaches "89–375 m²", and the tower windows switch on beside "32-ci mərtəbəyədək". Where there is no reason for light, there is no text.</span>
+              <span lang="az">Bakıdakı Crescent Residences üçün 30 saniyəlik spec Reels: öz təşəbbüsümdür, brendin sifarişi deyil. Bir günün işığı evdən keçir, səhər qonaq otağından axşam qülləyə qədər, və faktları işığın özü yazır: dəhlizin qapısı açılanda tavanda "163 rezidensiya" yanır, günəş yataq otağının divarında qalxıb "89–375 m²"-ə çatır, qüllənin pəncərələri "32-ci mərtəbəyədək" yazısı ilə birlikdə yanır. İşıq olmayan yerdə yazı da yoxdur.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>24</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:30</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Footage</span><span lang="az">Kadrlar</span><span><span lang="en">Six AI shots generated in Magnific (Muse) from reference photos of the real building, all with a locked camera so that type can sit in the room.</span><span lang="az">Magnific-də (Muse) real binanın referans şəkillərindən yaradılmış altı AI kadr. Kamera hamısında sabitdir ki, yazı otağın içində dura bilsin.</span></span></li>
+              <li><span lang="en">Motion</span><span lang="az">Motion</span><span><span lang="en">Titles mapped to the wall and ceiling perspective, added to the shot as light and revealed along the edge of the real sunbeam.</span><span lang="az">Yazılar divarın və tavanın perspektivinə salınıb, kadra işıq kimi əlavə olunub və günəş zolağının kənarı ilə açılır.</span></span></li>
+              <li><span lang="en">Voice</span><span lang="az">Səs</span><span><span lang="en">Azerbaijani voice-over in a voice designed for this film (ElevenLabs): five lines, each placed on its light change and checked in the final render.</span><span lang="az">Bu film üçün yaradılmış səslə azərbaycanca səsləndirmə (ElevenLabs): beş cümlə, hər biri kadrdakı işıq dəyişməsinə düşür və son videoda yoxlanıb.</span></span></li>
+              <li><span lang="en">Process</span><span lang="az">Proses</span><span><span lang="en">Script, sync and titles built with Claude Code; public posts and photos of the brand studied before the script.</span><span lang="az">Ssenari, sinxron və yazılar Claude Code ilə qurulub; ssenaridən əvvəl brendin açıq paylaşımları və şəkilləri öyrənilib.</span></span></li>
+            </ul>
+            <div class="stack"><span>Magnific · Muse</span><span>ElevenLabs</span><span>Claude Code</span><span>HTML/CSS</span><span>Playwright</span><span>FFmpeg</span></div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -837,6 +873,7 @@ footer { padding-block: 0 40px; color: var(--muted); font-size: 14px; display: f
 
   // --- timeline (real clip lengths, seconds) ---
   const clips = [
+    { id: 'bir-isiq', name: 'PASHA Real Estate', len: 30, c: 'var(--c-pashare)', img: 'media/pasha-bir-isiq.jpg' },
     { id: 'fasile', name: 'Fasilə', len: 62, c: 'var(--c-fasile)', img: 'media/fasile-plan.jpg' },
     { id: 'hoffman', name: 'Hoffman Co', len: 44, c: 'var(--c-hoffman)', img: 'media/hoffman-co-vip.jpg' },
     { id: 'hoffman-lift', name: 'Hoffman · Lift', len: 40, c: 'var(--c-hoffman)', img: 'media/hoffman-lift.jpg' },
