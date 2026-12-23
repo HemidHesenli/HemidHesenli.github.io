@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Short video ads: motion graphics, AI footage and edited reels.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Hamid H.">
+<meta property="og:description" content="Short video ads: motion graphics, AI footage and edited reels.">
+<meta property="og:image" content="../media/pasha-belgrade.jpg">
+<meta name="theme-color" content="#eceef1">
+<title>Hamid H.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an edit timeline — hero with a proportional clip track, then each clip opened as a case, then tools, CV, contact. */
+:root {
+  --bg: #eceef1;
+  --surface: #ffffff;
+  --ink: #111318;
+  --muted: #59606d;
+  --line: #d3d8e0;
+  --accent: #2f3bff;
+  --accent-ink: #ffffff;
+  --frame: #0f1115;
+  --c-pasha: #f39a1e;
+  --c-kontakt: #e3173c;
+  --c-kontakt2: #ff5a3d;
+  --c-kabrita: #3d9be0;
+  --c-anqard: #e0b80f;
+  --c-corek: #ee7b2c;
+  --c-travacco: #10b981;
+  --c-qepik: #fd6e08;
+  --c-hoffman: #c8102e;
+  --c-fasile: #c6782f;
+  --display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --body: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --radius: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0f13; --surface: #161920; --ink: #eceef2; --muted: #969eab; --line: #272c35;
+    --accent: #8a93ff; --accent-ink: #0d0f13; --frame: #000000; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d0f13; --surface: #161920; --ink: #eceef2; --muted: #969eab; --line: #272c35;
+  --accent: #8a93ff; --accent-ink: #0d0f13; --frame: #000000; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 17px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+/* language switch */
+html[data-lang="az"] [lang="en"], html:not([data-lang="az"]) [lang="az"] { display: none !important; }
+
+/* top bar */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: -0.01em; }
+.nav { display: flex; align-items: center; gap: 22px; }
+.nav a.l { text-decoration: none; color: var(--muted); font-size: 15px; }
+.nav a.l:hover { color: var(--ink); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
+.seg button {
+  font: 500 12px var(--mono); letter-spacing: 0.06em; border: 0; background: none; color: var(--muted);
+  padding: 6px 11px; border-radius: 999px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (max-width: 720px) { .nav a.l { display: none; } }
+
+/* hero */
+.hero { padding-block: clamp(48px, 9vw, 110px) 40px; }
+.hero h1 { font-size: clamp(44px, 9.4vw, 128px); font-weight: 800; line-height: 0.94; letter-spacing: -0.045em; }
+.hero h1 .ln2 { color: var(--accent); }
+.hero .lede { margin-top: 28px; max-width: 40ch; font-size: clamp(18px, 2.1vw, 23px); line-height: 1.45; }
+.hero .meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); }
+
+/* timeline */
+.tl { margin-top: 56px; }
+.tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.ruler { position: relative; height: 22px; border-bottom: 1px solid var(--line); }
+.ruler span { position: absolute; bottom: 4px; transform: translateX(-50%); font: 400 11px var(--mono); color: var(--muted); white-space: nowrap; }
+.ruler span::after { content: ""; position: absolute; left: 50%; top: 18px; width: 1px; height: 6px; background: var(--line); }
+.ruler span:first-child { transform: none; }
+.ruler span:first-child::after { left: 0; }
+.track { display: flex; gap: 3px; margin-top: 8px; }
+.clip {
+  position: relative; height: 74px; border-radius: 10px; overflow: hidden; text-decoration: none;
+  display: flex; align-items: flex-end; padding: 8px 10px; min-width: 0;
+  color: #fff; background: var(--c); isolation: isolate;
+  transition: transform .2s ease, filter .2s ease;
+}
+.clip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; mix-blend-mode: luminosity; z-index: -1; }
+.clip b { font: 500 11px/1.2 var(--mono); letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.clip:hover { transform: translateY(-3px); filter: saturate(1.15); }
+.playhead { position: relative; height: 0; }
+@media (max-width: 560px) { .clip { height: 56px; } .clip b { display: none; } .ruler span.minor { display: none; } }
+
+/* sections */
+section.block { padding-block: clamp(64px, 9vw, 120px) 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+.sec-head h2 { font-size: clamp(28px, 4.2vw, 48px); font-weight: 700; }
+.sec-head p { color: var(--muted); max-width: 46ch; }
+
+/* work cases */
+.cases { display: grid; gap: clamp(56px, 8vw, 96px); }
+.case { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; scroll-margin-top: 80px; }
+.case.wide { grid-template-columns: minmax(0, 1fr); }
+.case.wide .info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; }
+.case.wide .info .desc-col { grid-column: 1; }
+.case.wide .info .side-col { grid-column: 2; }
+@media (max-width: 860px) {
+  .case { grid-template-columns: minmax(0, 1fr); }
+  .case:not(.wide) .player { max-width: 380px; }
+  .case.wide .info { grid-template-columns: minmax(0, 1fr); }
+  .case.wide .info .side-col { grid-column: 1; }
+}
+.player {
+  position: relative; border-radius: var(--radius); overflow: hidden; background: var(--frame);
+  box-shadow: 0 1px 0 var(--line), 0 24px 60px -24px rgba(10, 14, 30, .45);
+  width: 100%; max-width: 100%;
+}
+.player.v { aspect-ratio: 9 / 16; }
+.player.h { aspect-ratio: 16 / 9; }
+.player video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--frame); }
+.player .tc {
+  position: absolute; left: 12px; top: 12px; padding: 4px 8px; border-radius: 6px;
+  background: rgba(0,0,0,.55); color: #fff; font: 500 12px var(--mono); font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.player .snd {
+  position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,.92); color: #111; font: 600 13px var(--body);
+}
+.player .snd svg { width: 16px; height: 16px; }
+.player .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.18); }
+.player .bar i { display: block; height: 100%; width: 0; background: var(--c); }
+
+.info .tag { display: inline-flex; align-items: center; gap: 8px; }
+.info .tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.info h3 { font-size: clamp(24px, 3vw, 34px); font-weight: 700; margin-top: 14px; line-height: 1.1; }
+.info .desc { margin-top: 14px; color: var(--ink); max-width: 56ch; }
+.specs { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.specs div { padding: 10px 14px; border-left: 1px solid var(--line); min-width: 0; }
+.specs div:first-child { border-left: 0; }
+.specs dt { font: 400 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.specs dd { margin: 2px 0 0; font: 500 15px var(--mono); font-variant-numeric: tabular-nums; }
+.did { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.did li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.did li > span:not(:last-child) { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.stack { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+.stack span { font: 500 12px var(--mono); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+
+/* interactive pages */
+.shot {
+  display: block; border-radius: var(--radius); overflow: hidden; background: var(--frame); aspect-ratio: 16 / 10;
+  box-shadow: 0 1px 0 var(--line), 0 24px 60px -24px rgba(10, 14, 30, .45);
+  transition: transform .2s ease;
+}
+.shot:hover { transform: translateY(-3px); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.links { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.links a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); font: 600 14px var(--body); text-decoration: none; white-space: nowrap;
+}
+.links a:hover { border-color: var(--muted); }
+.links a.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.links a.primary:hover { filter: brightness(1.08); }
+
+/* tools */
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.tool { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tool h3 { font-size: 19px; font-weight: 700; line-height: 1.2; }
+.tool p { color: var(--muted); font-size: 16px; }
+.tool .stack { margin-top: auto; padding-top: 6px; }
+.tool .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+.tool .ico svg { width: 22px; height: 22px; }
+
+/* process */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.steps li { list-style: none; padding: 18px 20px 0 0; min-width: 0; }
+.steps .n { font: 500 12px var(--mono); color: var(--accent); }
+.steps h3 { font-size: 18px; margin-top: 8px; }
+.steps p { color: var(--muted); font-size: 15.5px; margin-top: 8px; }
+.steps { padding: 0; margin: 0; }
+@media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; } }
+@media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* cv */
+.cv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; }
+@media (max-width: 860px) { .cv { grid-template-columns: minmax(0, 1fr); } }
+.cv h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.entry { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.entry .when { font: 400 13px var(--mono); color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.entry b { font-weight: 600; display: block; }
+.entry p { color: var(--muted); font-size: 15.5px; margin-top: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px; }
+.pills > span { padding: 7px 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; }
+
+/* contact */
+.contact { margin-block: clamp(72px, 10vw, 130px) 48px; background: var(--ink); color: var(--bg); border-radius: 28px; padding: clamp(28px, 6vw, 64px); }
+.contact h2 { font-size: clamp(32px, 6vw, 72px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.contact p { margin-top: 16px; max-width: 46ch; opacity: .75; }
+.rows { margin-top: 36px; display: grid; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 16px 0; border-top: 1px solid color-mix(in srgb, var(--bg) 22%, transparent); }
+.row .k { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; opacity: .6; width: 90px; }
+.row .v { font-family: var(--display); font-weight: 500; font-size: clamp(17px, 2.6vw, 28px); user-select: all; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.copy { border: 1px solid color-mix(in srgb, var(--bg) 35%, transparent); background: none; color: inherit; border-radius: 999px; padding: 8px 16px; font: 500 13px var(--mono); cursor: pointer; }
+.copy:hover { background: color-mix(in srgb, var(--bg) 12%, transparent); }
+footer { padding-block: 0 40px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Hamid H.</a>
+    <nav class="nav" aria-label="Sections">
+      <a class="l" href="#footage"><span lang="en">Work</span><span lang="az">İşlər</span></a>
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-az" data-lang="az" aria-pressed="false">AZ</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow"><span lang="en">AI video ads &amp; motion graphics</span><span lang="az">AI video reklam və motion qrafika</span></p>
+      <h1 style="margin-top:18px">Hamid<br><span class="ln2">H.</span></h1>
+      <p class="lede">
+        <span lang="en">I make short video ads, from the script and voice-over to the final MP4: motion graphics drawn in code, AI footage and edited phone footage.</span>
+        <span lang="az">Qısa video reklamlar hazırlayıram, ssenaridən və səsləndirmədən son MP4-ə qədər: kodla motion qrafika, AI kadrlar və telefon çəkilişinin montajı.</span>
+      </p>
+      <div class="meta mono">
+        <span>Claude · Claude Code</span><span>ElevenLabs</span><span>GSAP · SVG · Canvas</span><span>Playwright · FFmpeg</span>
+      </div>
+
+      <div class="tl" aria-label="Showreel timeline">
+        <div class="tl-head">
+          <span class="eyebrow"><span lang="en">Showreel · 12 clips</span><span lang="az">Şouril · 12 klip</span></span>
+          <span class="mono" style="color:var(--muted)">07:17:00</span>
+        </div>
+        <div class="ruler" id="ruler"></div>
+        <div class="track" id="track"></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="fasile-title">
+      <div class="cases">
+        <!-- Fasilə -->
+        <article class="case wide" id="fasile" style="--c: var(--c-fasile)">
+          <div class="player h">
+            <video src="../media/fasile-plan.mp4" poster="../media/fasile-plan.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <div class="desc-col">
+              <span class="tag eyebrow">Fasilə · <span lang="en">course project, plan explainer</span><span lang="az">kurs layihəsi, plan izah videosu</span></span>
+              <h3 id="fasile-title"><span lang="en">A cup that fills up in seven days</span><span lang="az">Yeddi gündə dolan fincan</span></h3>
+              <p class="desc">
+                <span lang="en">A one-minute explainer of a 7-day Instagram and TikTok launch plan for Fasilə, a new café next to a university. In this marketing course project we worked as a marketing team, and the brief was that the café had asked us to plan its launch as a video (300 AZN budget, an 18–30 audience). A glass cup carries the film: it fills one step a day while that day's Instagram and TikTok posts turn over beside it, is full on opening day, then splits into five coloured layers that are the budget, adding up to exactly 300 AZN.</span>
+                <span lang="az">Universitetin yanında açılan Fasilə kafesi üçün 7 günlük Instagram və TikTok açılış planının bir dəqiqəlik izah videosu. Bu marketinq kurs layihəsində marketinq komandası kimi işləmişik: tapşırığa görə kafe bizdən açılışını video şəklində planlamağı istəyib (300 AZN büdcə, 18–30 yaş auditoriya). Filmi şüşə fincan daşıyır: yanında günün Instagram və TikTok paylaşımları dəyişdikcə hər gün bir pillə dolur, açılış günü tam dolur, sonra büdcəni göstərən beş rəngli qata bölünür, cəmi düz 300 AZN.</span>
+              </p>
+              <dl class="specs">
+                <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1920×1080</dd></div>
+                <div><dt>FPS</dt><dd>30</dd></div>
+                <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>1:02</dd></div>
+              </dl>
+            </div>
+            <div class="side-col">
+              <ul class="did">
+                <li><span lang="en">Purpose</span><span lang="az">Məqsəd</span><span><span lang="en">Turn a plan table (7 days × 2 platforms, budget, targets) into something a class takes in at one viewing; handed in as a bonus to the written plan.</span><span lang="az">Plan cədvəlini (7 gün × 2 platforma, büdcə, hədəflər) bir baxışda anlaşılan videoya çevirmək; yazılı plana bonus kimi təqdim olunub.</span></span></li>
+                <li><span lang="en">Voice</span><span lang="az">Səs</span><span><span lang="en">My own Azerbaijani voice-over, recorded in one phone take: cleaned, cut into lines, two slips fixed by splicing in the corrected word, checked by transcribing it back. Every scene lands on its word.</span><span lang="az">Öz səsimlə azərbaycanca səsləndirmə, telefonda bir dəfəyə yazılıb: təmizlənib, sətirlərə bölünüb, iki səhv düzgün deyilən sözlə əvəzlənib, geri mətnə çevrilərək yoxlanıb. Hər səhnə öz sözünə düşür.</span></span></li>
+                <li><span lang="en">Sound</span><span lang="az">Effektlər</span><span><span lang="en">No music on purpose: pours, clicks and a ding on the opening, stepping back under the voice.</span><span lang="az">Qəsdən musiqisiz: tökülmə, klik və açılışda "ding" səsi, danışığın altında səssizləşir.</span></span></li>
+                <li><span lang="en">Render</span><span lang="az">Render</span><span><span lang="en">1,860 frames drawn at 2x with Playwright, motion blur from subframes, encoded with FFmpeg.</span><span lang="az">1 860 kadr 2x ölçüdə Playwright ilə çəkilib, hərəkət bulanıqlığı ara kadrlardan, FFmpeg ilə yığılıb.</span></span></li>
+              </ul>
+              <div class="stack"><span>SVG</span><span>HTML/CSS</span><span>Python audio</span><span>faster-whisper</span><span>Playwright</span><span>FFmpeg</span></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="block" id="footage">
+      <div class="sec-head">
+        <h2><span lang="en">Edited from real footage</span><span lang="az">Real çəkilişdən montaj</span></h2>
+        <p>
+          <span lang="en">Unlike the animations below, this one is filmed: phone clips from a live event, cut to music and finished with graphics made in code.</span>
+          <span lang="az">Aşağıdakı animasiyalardan fərqli olaraq bu video çəkilişdir: canlı tədbirin telefon klipləri musiqiyə montaj olunub, qrafika isə kodla əlavə edilib.</span>
+        </p>
+      </div>
+      <div class="cases">
+
+        <!-- Hoffman Co -->
+        <article class="case" id="hoffman" style="--c: var(--c-hoffman)">
+          <div class="player v">
+            <video src="../media/hoffman-co-vip.mp4" poster="../media/hoffman-co-vip.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">Hoffman Co · <span lang="en">event reel</span><span lang="az">tədbir reels-i</span></span>
+            <h3><span lang="en">VIP dinner with Sinan Ergin</span><span lang="az">Sinan Ergin ilə VIP şam yeməyi</span></h3>
+            <p class="desc">
+              <span lang="en">A 44-second Reels for Hoffman Co's VIP dinner with Sinan Ergin, cut from phone footage of one evening. It opens on a guest filming the speaker, moves through the hall and the long tables, lets a line from his talk play in his own voice with captions, then passes the microphone around: 18 guests in ten seconds, one on every beat, before the group photo and the logo.</span>
+              <span lang="az">Hoffman Co-nun Sinan Ergin ilə VIP şam yeməyi üçün 44 saniyəlik Reels, bir axşamın telefon çəkilişlərindən yığılıb. Natiqi telefonla çəkən qonaqla açılır, zaldan və uzun masalardan keçir, natiqin çıxışından bir cümləni öz səsində altyazı ilə verir, sonra mikrofon əldən-ələ keçir: 10 saniyədə 18 qonaq, hər vuruşda biri, sonda qrup şəkli və loqo.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>30</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:44</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Selection</span><span lang="az">Seçim</span><span><span lang="en">54 clips from two phones (1080p and 4K) mapped first: sharpness, shake and the clean part of each clip measured, the shoot split into four time blocks. 34 shots, every clip used once.</span><span lang="az">İki telefondan (1080p və 4K) 54 klip əvvəlcə xəritələnib: hər klipin kəskinliyi, titrəməsi və təmiz hissəsi ölçülüb, çəkiliş dörd zaman blokuna bölünüb. 34 plan, hər klip yalnız bir dəfə.</span></span></li>
+              <li><span lang="en">Graphics</span><span lang="az">Qrafika</span><span><span lang="en">The Hc logo lands large, then docks into the corner across the first cut and stays as the bug; a photographer's flash becomes a cut. Zoom, blur, whip and light-leak transitions ported from HyperFrames, restyled in the brand red and drawn per frame on canvas.</span><span lang="az">Hc loqosu böyük gəlir, ilk kəsimdə küncə enib orada qalır; fotoqrafın flaşı kəsimə çevrilir. Zoom, blur, whip və light leak keçidləri HyperFrames-dən götürülüb, brend qırmızısına uyğunlaşdırılıb və canvas-da hər kadr üçün çəkilir.</span></span></li>
+              <li><span lang="en">Captions</span><span lang="az">Altyazı</span><span><span lang="en">The speaker's line kept in his own Turkish, captions timed from ElevenLabs Scribe word timings.</span><span lang="az">Natiqin sözü öz türkcə səsində saxlanıb, altyazılar ElevenLabs Scribe söz vaxtlarına görə qoyulub.</span></span></li>
+              <li><span lang="en">Sound</span><span lang="az">Səs</span><span><span lang="en">Cuts on a 120 BPM grid; the client's song retimed from 122 to 120 BPM without changing its pitch, the music ducks and muffles under the quote, and the room sound stays in.</span><span lang="az">Kəsimlər 120 BPM şəbəkəsi üzərindədir; müştərinin mahnısı tonu dəyişmədən 122-dən 120 BPM-ə gətirilib, sitat zamanı musiqi enib boğuqlaşır, zalın canlı səsi saxlanıb.</span></span></li>
+            </ul>
+            <div class="stack"><span>FFmpeg</span><span>Python</span><span>Canvas 2D</span><span>HyperFrames</span><span>ElevenLabs Scribe</span><span>Playwright</span></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="block" id="work">
+      <div class="sec-head">
+        <h2><span lang="en">Selected work</span><span lang="az">Seçilmiş işlər</span></h2>
+        <p>
+          <span lang="en">Everything below is animated in code. Only "From the auction to Baku" also uses AI-generated footage. Videos play muted; turn on sound for the voice-over.</span>
+          <span lang="az">Aşağıdakı hər şey kodla canlandırılıb. Yalnız "Auksiondan Bakıya" filmində AI ilə yaradılmış kadrlar da var. Videolar səssiz oynayır; səsləndirməni eşitmək üçün səsi açın.</span>
+        </p>
+      </div>
+
+      <div class="cases">
+
+        <!-- Hoffman Co · Lift -->
+        <article class="case" id="hoffman-lift" style="--c: var(--c-hoffman)">
+          <div class="player v">
+            <video src="../media/hoffman-lift.mp4" poster="../media/hoffman-lift.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">Hoffman Co · <span lang="en">concept explainer</span><span lang="az">konsept izah animasiyası</span></span>
+            <h3><span lang="en">One building, five floors of services</span><span lang="az">Bir binada beş istiqamət</span></h3>
+            <p class="desc">
+              <span lang="en">A 40-second Reels that answers one question: what does Hoffman Co do? The company becomes a building and the viewer rides its lift. The buttons carry services instead of floor numbers, and every time the doors open there is a different world behind them: trainings, study abroad, Amazon Baku School, summits and programmes abroad. At the end the camera pulls back and all five floors are running at once.</span>
+              <span lang="az">Bir suala cavab verən 40 saniyəlik Reels: Hoffman Co nə iş görür? Şirkət bir binaya çevrilir, tamaşaçı isə onun lifti ilə qalxır. Düymələrdə mərtəbə nömrəsi yox, xidmətlər yazılıb və qapılar hər açılanda arxasında başqa bir dünya görünür: təlimlər, xaricdə təhsil, Amazon Baku School, sammitlər və xarici proqramlar. Sonda kamera geri çəkilir və beş mərtəbənin hamısı eyni anda işləyir.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>60</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:40</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Purpose</span><span lang="az">Məqsəd</span><span><span lang="en">Show five unrelated services in one film without it turning into a list. The lift gives them an order, and the doors are the transition between scenes.</span><span lang="az">Bir-birindən fərqli beş xidməti siyahıya çevirmədən bir filmdə göstərmək. Lift onlara sıra verir, qapılar isə səhnələr arasında keçiddir.</span></span></li>
+              <li><span lang="en">Content</span><span lang="az">Məzmun</span><span><span lang="en">Service names taken from the company's own website; no dates, prices or partner logos on screen.</span><span lang="az">Xidmətlərin adları şirkətin öz saytından götürülüb; ekranda tarix, qiymət və tərəfdaş loqosu yoxdur.</span></span></li>
+              <li><span lang="en">3D</span><span lang="az">3D</span><span><span lang="en">The lift, the building and every floor are modelled and lit in Three.js, each floor with its own colour.</span><span lang="az">Lift, bina və bütün mərtəbələr Three.js-də qurulub və işıqlandırılıb, hər mərtəbənin öz rəngi var.</span></span></li>
+              <li><span lang="en">Sound</span><span lang="az">Səs</span><span><span lang="en">Azerbaijani voice-over (ElevenLabs) over a 120 BPM track, with the lift and room sounds mixed in Python.</span><span lang="az">120 BPM musiqi üzərində azərbaycanca səsləndirmə (ElevenLabs), lift və otaq səsləri Python-da yığılıb.</span></span></li>
+            </ul>
+            <div class="stack"><span>Three.js</span><span>HyperFrames</span><span>ElevenLabs</span><span>Python audio</span><span>Playwright</span><span>FFmpeg</span></div>
+          </div>
+        </article>
+
+        <!-- qəpiyəqəpik · Auksiondan Bakıya -->
+        <article class="case" id="auksion-baki" style="--c: var(--c-qepik)">
+          <div class="player v">
+            <video src="../media/qepiyeqepik-auksion-baki.mp4" poster="../media/qepiyeqepik-auksion-baki.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">QƏPİYƏQƏPİK · <span lang="en">AI footage + motion</span><span lang="az">AI çəkiliş + motion</span></span>
+            <h3><span lang="en">From the auction to Baku</span><span lang="az">Auksiondan Bakıya</span></h3>
+            <p class="desc">
+              <span lang="en">A 22-second Reels film that follows one real yellow Jeep Wrangler Rubicon 4xe from a US auction yard to the key handoff in Baku. Six AI-generated shots (auction yard, container, ocean, Poti port, Baku boulevard, handoff) are tied together by a code layer: a route line USA → Ocean → Poti → Baku whose orange head travels the whole film and lights each stop as the picture gets there, a lot card where the bid climbs and lands on SOLD, and the brand's end card, where the same route line drops down and becomes the underline of the wordmark.</span>
+              <span lang="az">Bir real sarı Jeep Wrangler Rubicon 4xe-ni ABŞ hərrac meydançasından Bakıda açarın təhvilinə qədər izləyən 22 saniyəlik Reels filmi. Süni intellektlə yaradılmış 6 kadrı (hərrac meydançası, konteyner, okean, Poti limanı, Bakı bulvarı, təhvil) kod qatı birləşdirir: ABŞ → Okean → Poti → Bakı marşrut xətti, onun narıncı nöqtəsi film boyu irəliləyir və kadr hər dayanacağa çatanda onu yandırır; hərrac kartında qiymət qalxır və SATILDI möhürü ilə bitir; brendin son kadrında isə həmin marşrut xətti aşağı enib loqo yazısının alt xəttinə çevrilir.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>24</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:22</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Purpose</span><span lang="az">Məqsəd</span><span><span lang="en">Show the whole service in one take: the company buys at auction, ships across the ocean and hands over the keys in Baku. The route line keeps the journey readable with the sound off.</span><span lang="az">Bütün xidməti bir axında göstərmək: şirkət hərracda alır, okeanın o tayından gətirir və açarı Bakıda təhvil verir. Marşrut xətti səs söndürülü olanda da yolu oxunaqlı saxlayır.</span></span></li>
+              <li><span lang="en">Footage</span><span lang="az">Çəkiliş</span><span><span lang="en">Stills made in Higgsfield with Nano Banana Pro from photos of the actual car, animated with Seedance 2.0 and upscaled from 720p to 1080p. The lot card's numbers are marked as examples on screen.</span><span lang="az">Kadrlar Higgsfield-də Nano Banana Pro ilə real maşının fotolarından yaradılıb, Seedance 2.0 ilə canlandırılıb və 720p-dən 1080p-yə böyüdülüb. Hərrac kartındakı rəqəmlərin nümunə olduğu ekranda yazılıb.</span></span></li>
+              <li><span lang="en">Sound</span><span lang="az">Səs</span><span><span lang="en">No voice-over. Real recordings of waves, port, ship engine, crane, a passing car, keys and a gavel (Mixkit), a score synthesized in Python on a 120 BPM grid, and every effect placed on its picture cue.</span><span lang="az">Diktor yoxdur. Dalğa, liman, gəmi mühərriki, kran, keçən maşın, açar və çəkic səslərinin real yazıları (Mixkit), Python-da 120 BPM ritmində sintez olunmuş musiqi; hər effekt öz kadrına oturdulub.</span></span></li>
+              <li><span lang="en">Render</span><span lang="az">Render</span><span><span lang="en">Footage played on a WebGL canvas with a zoom-blur shader at every cut, type and route on springs, 540 frames captured with Playwright, motion blur from subframes, encoded with FFmpeg.</span><span lang="az">Kadrlar WebGL canvas-da hər keçiddə zoom-blur şeyderi ilə oynadılır, yazılar və marşrut yay (spring) hərəkəti ilə; 540 kadr Playwright ilə tutulub, hərəkət bulanıqlığı ara kadrlardan, FFmpeg ilə yığılıb.</span></span></li>
+            </ul>
+            <div class="stack"><span>Higgsfield</span><span>Seedance 2.0</span><span>Nano Banana Pro</span><span>WebGL</span><span>Canvas 2D</span><span>Python audio</span><span>Playwright</span><span>FFmpeg</span></div>
+          </div>
+        </article>
+
+        <!-- qəpiyəqəpik -->
+        <article class="case" id="qepiyeqepik" style="--c: var(--c-qepik)">
+          <div class="player v">
+            <video src="../media/qepiyeqepik-faralar.mp4" poster="../media/qepiyeqepik-faralar.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">QƏPİYƏQƏPİK · <span lang="en">concept explainer</span><span lang="az">konsept izah animasiyası</span></span>
+            <h3><span lang="en">In the light, no hidden fee survives</span><span lang="az">İşıqda gizli ödəniş qalmır</span></h3>
+            <p class="desc">
+              <span lang="en">A 26-second explainer for a car importer that buys at US auctions and whose whole promise is transparent pricing. A light line draws the car in a dark studio, hidden fees stick to it in the dark and the total climbs from $20,000 to $22,000. Then the headlights switch on and the brand's orange light reads the car from front to back: each fee burns away, the total falls back, four shipping quotes give up the cheapest, an X-ray shows the parts arrive untouched, and the film lands on "Hidden fees: $0".</span>
+              <span lang="az">ABŞ hərraclarından avtomobil gətirən və əsas vədi şəffaf hesablama olan şirkət üçün 26 saniyəlik izah animasiyası. Qaranlıq studiyada işıq xətti maşını çəkir, qaranlıqda maşına gizli ödənişlər yapışır və yekun 20 000 $-dan 22 000 $-a qalxır. Sonra faralar yanır və brendin narıncı işığı maşını öndən arxaya oxuyur: hər ödəniş yanıb silinir, yekun geri düşür, 4 daşınma təklifindən ən ucuzu seçilir, rentgen hissələrin toxunulmadan gəldiyini göstərir və film "Gizli ödəniş: 0 $" ilə bitir.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>60</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:26</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Purpose</span><span lang="az">Məqsəd</span><span><span lang="en">The company's strongest message (every payment counted in front of the client, to the penny) sits at the bottom of a ten-point caption under daily auction cards. The film turns that list into one visual metaphor: light is transparency.</span><span lang="az">Şirkətin ən güclü mesajı (hər ödəniş müştərinin gözü qarşısında, qəpiyə qəpik hesablanır) gündəlik hərrac kartlarının altında, 10 bəndlik mətnin sonunda qalır. Film bu siyahını bir vizual metafora çevirir: işıq şəffaflıqdır.</span></span></li>
+              <li><span lang="en">Content</span><span lang="az">Məzmun</span><span><span lang="en">Every claim comes from the company's own "Why us?" text; the hook's numbers are marked as examples on screen. Logo and brand orange taken from the company's own materials.</span><span lang="az">Hər iddia şirkətin öz "Niyə məhz biz?" mətnindən götürülüb; hook-dakı rəqəmlərin nümunə olduğu ekranda yazılıb. Loqo və brend narıncısı şirkətin öz materiallarından götürülüb.</span></span></li>
+              <li><span lang="en">Voice</span><span lang="az">Səs</span><span><span lang="en">Azerbaijani voice-over in seven lines (ElevenLabs), the effects and score ducking under it; car, light and paper sounds synthesized in Python.</span><span lang="az">Azərbaycanca səsləndirmə 7 hissədə (ElevenLabs), effektlər və musiqi diktorun altında zəifləyir; maşın, işıq və kağız səsləri Python-da sintez olunub.</span></span></li>
+              <li><span lang="en">Render</span><span lang="az">Render</span><span><span lang="en">1,536 frames at 60 fps drawn on canvas at 2x and captured with Playwright, motion blur from subframes, encoded with FFmpeg.</span><span lang="az">60 fps-də 1 536 kadr canvas-da 2x ölçüdə çəkilib və Playwright ilə tutulub, hərəkət bulanıqlığı ara kadrlardan, FFmpeg ilə yığılıb.</span></span></li>
+            </ul>
+            <div class="stack"><span>Canvas 2D</span><span>GSAP</span><span>ElevenLabs</span><span>Python audio</span><span>Playwright</span><span>FFmpeg</span></div>
+          </div>
+        </article>
+
+        <!-- qəpiyəqəpik · Mən maşınam -->
+        <article class="case" id="men-masinam" style="--c: var(--c-qepik)">
+          <div class="player v">
+            <video src="../media/qepiyeqepik-men-masinam.mp4" poster="../media/qepiyeqepik-men-masinam.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">QƏPİYƏQƏPİK · <span lang="en">concept ad</span><span lang="az">konsept reklam</span></span>
+            <h3><span lang="en">I am the car</span><span lang="az">Mən maşınam</span></h3>
+            <p class="desc">
+              <span lang="en">A 30-second Reels told by the car itself. A Jeep Wrangler bought at a US auction reports its own trip to Baku on its dashboard screen, one line at a time: the auction price, the days in the container, four shipping quotes, the parts that arrived untouched and the zero in hidden fees.</span>
+              <span lang="az">Maşının öz dilindən danışılan 30 saniyəlik Reels. ABŞ hərracında alınan Jeep Wrangler Bakıya gələn yolunu öz ekranında sətir-sətir danışır: hərrac qiyməti, konteynerdəki günlər, dörd daşınma təklifi, yerində olan hissələr və sıfır gizli ödəniş.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>30</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:30</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Purpose</span><span lang="az">Məqsəd</span><span><span lang="en">One promise per line, in plain spoken language, so the service is clear without an advertising voice.</span><span lang="az">Hər sətirdə bir vəd, sadə danışıq dilində: xidmət reklam tonu olmadan aydın olur.</span></span></li>
+              <li><span lang="en">Drawing</span><span lang="az">Çizgi</span><span><span lang="en">The Jeep is a line drawing built in code from the real car's proportions; the same drawing turns into an X-ray for the airbags and the catalytic converter.</span><span lang="az">Jeep real maşının ölçülərinə uyğun kodla çəkilmiş xətti sxemdir; hava yastıqları və katalizator üçün həmin sxem rentgenə çevrilir.</span></span></li>
+              <li><span lang="en">Voice</span><span lang="az">Səs</span><span><span lang="en">Azerbaijani voice-over (ElevenLabs); the text on the screen types itself in time with the speech. No music.</span><span lang="az">Azərbaycanca səsləndirmə (ElevenLabs); ekrandakı mətn danışıqla eyni vaxtda yazılır. Musiqi yoxdur.</span></span></li>
+              <li><span lang="en">Content</span><span lang="az">Məzmun</span><span><span lang="en">The numbers are marked as examples on screen.</span><span lang="az">Rəqəmlərin nümunə olduğu ekranda yazılıb.</span></span></li>
+            </ul>
+            <div class="stack"><span>HTML · SVG</span><span>HyperFrames</span><span>ElevenLabs</span><span>Python audio</span><span>Playwright</span><span>FFmpeg</span></div>
+          </div>
+        </article>
+
+        <!-- Travacco -->
+        <article class="case" id="travacco" style="--c: var(--c-travacco)">
+          <div class="player v">
+            <video src="../media/travacco-explainer.mp4" poster="../media/travacco-explainer.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">Travacco · <span lang="en">concept explainer</span><span lang="az">konsept izah videosu</span></span>
+            <h3><span lang="en">From Excel chaos to one system</span><span lang="az">Excel xaosundan vahid sistemə</span></h3>
+            <p class="desc">
+              <span lang="en">A 40-second Reels explainer for a travel-agency ERP, made for agency owners. An 8-second hook stages the problem (a broken spreadsheet, a phone that won't stop), the chaos is swallowed by the logo, then one booking travels through the product: AI fills the sale from a pasted email, invoice, voucher and contract fly out on their words, the client pays in the portal, reminders arrive in order, and the hook's two questions flip to green answers.</span>
+              <span lang="az">Turizm agentlikləri üçün ERP sisteminə 40 saniyəlik Reels izah videosu, agentlik sahiblərinə ünvanlanıb. 8 saniyəlik hook problemi göstərir (səhvlərlə dolu Excel, dayanmayan telefon), xaos loqoya sorulur, sonra bir rezervasiya məhsulun içindən keçir: AI satışı yapışdırılan məktubdan doldurur, invoys, vauçer və müqavilə öz sözləri deyiləndə uçub çıxır, müştəri portalda ödəyir, xatırlatmalar nizamla gəlir və hook-dakı iki sual yaşıl cavaba çevrilir.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>60</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:40</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Purpose</span><span lang="az">Məqsəd</span><span><span lang="en">Explain how the product works and why an agency needs it, in the order the agency works: sale, documents, client, reminders. Built to be cut into one Reels per step.</span><span lang="az">Məhsulun necə işlədiyini və agentliyə niyə lazım olduğunu agentliyin iş ardıcıllığı ilə izah etmək: satış, sənədlər, müştəri, xatırlatmalar. Hər addım ayrıca Reels kimi kəsilə bilir.</span></span></li>
+              <li><span lang="en">Content</span><span lang="az">Məzmun</span><span><span lang="en">Feature claims and interface wording taken from the company's own site; the dashboard rebuilt as components from its real screens.</span><span lang="az">Funksiyalar və interfeys sözləri şirkətin öz saytından götürülüb; dashboard real ekranlarına əsasən komponent kimi yenidən qurulub.</span></span></li>
+              <li><span lang="en">Voice</span><span lang="az">Səs</span><span><span lang="en">Azerbaijani voice-over in ten lines (ElevenLabs), each checked by transcribing it back; every scene lands on its word. Music, effects and the phone sounds synthesized in Python.</span><span lang="az">Azərbaycanca səsləndirmə 10 hissədə (ElevenLabs), hər biri geri mətnə çevrilərək yoxlanıb; hər səhnə öz sözünə düşür. Musiqi, effektlər və telefon səsləri Python-da sintez olunub.</span></span></li>
+              <li><span lang="en">Render</span><span lang="az">Render</span><span><span lang="en">2,400 frames at 60 fps captured with Playwright, motion blur from subframes, encoded with FFmpeg.</span><span lang="az">60 fps-də 2 400 kadr Playwright ilə çəkilib, hərəkət bulanıqlığı ara kadrlardan, FFmpeg ilə yığılıb.</span></span></li>
+            </ul>
+            <div class="stack"><span>HTML/CSS 3D</span><span>SVG</span><span>ElevenLabs</span><span>Python audio</span><span>Playwright</span><span>FFmpeg</span></div>
+          </div>
+        </article>
+
+        <!-- PASHA Travel -->
+        <article class="case" id="pasha" style="--c: var(--c-pasha)">
+          <div class="player v">
+            <video src="../media/pasha-belgrade.mp4" poster="../media/pasha-belgrade.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">PASHA Travel · <span lang="en">concept ad</span><span lang="az">konsept reklam</span></span>
+            <h3><span lang="en">Baku to Belgrade</span><span lang="az">Bakıdan Belqrada</span></h3>
+            <p class="desc">
+              <span lang="en">A 15-second tour reel. A plane draws its route across a dark map while the camera pushes into the Balkans, Belgrade bursts open, then three hotel tiers count up to their prices.</span>
+              <span lang="az">15 saniyəlik tur reklamı. Təyyarə tünd xəritə üzərində marşrutunu çəkir, kamera Balkanlara yaxınlaşır, Belqrad "partlayır", sonra üç otel kateqoriyası qiymətlərinə qədər sayılır.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>30</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:15</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Map</span><span lang="az">Xəritə</span><span><span lang="en">Real country shapes projected with d3-geo; the flight arc and camera move are computed per frame.</span><span lang="az">Real ölkə sərhədləri d3-geo ilə proyeksiya edilib; uçuş qövsü və kamera hərəkəti hər kadr üçün hesablanır.</span></span></li>
+              <li><span lang="en">Voice</span><span lang="az">Səs</span><span><span lang="en">Azerbaijani voice-over in five takes (ElevenLabs), timed so each icon appears on its word.</span><span lang="az">Azərbaycanca səsləndirmə 5 hissədə (ElevenLabs); hər ikon öz sözü deyiləndə çıxır.</span></span></li>
+              <li><span lang="en">Render</span><span lang="az">Render</span><span><span lang="en">450 frames captured with Playwright and encoded with FFmpeg, mixed with music and sound effects.</span><span lang="az">450 kadr Playwright ilə çəkilib, FFmpeg ilə musiqi və effektlərlə birlikdə videoya yığılıb.</span></span></li>
+            </ul>
+            <div class="stack"><span>GSAP</span><span>SVG</span><span>d3-geo</span><span>ElevenLabs</span><span>Playwright</span><span>FFmpeg</span></div>
+          </div>
+        </article>
+
+        <!-- Kontakt birthday -->
+        <article class="case" id="kontakt-birthday" style="--c: var(--c-kontakt)">
+          <div class="player v">
+            <video src="../media/kontakt-birthday.mp4" poster="../media/kontakt-birthday.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">Kontakt Home · <span lang="en">concept ad</span><span lang="az">konsept reklam</span></span>
+            <h3><span lang="en">Kontakt's birthday sale</span><span lang="az">Kontakt-ın ad günü</span></h3>
+            <p class="desc">
+              <span lang="en">A reel built on one idea: blowing out the candles. The mascot blows out the cake candles in the intro, then blows on each product's old price until it falls and the new price lands.</span>
+              <span lang="az">Bir ideya üzərində qurulub: şamları üfürmək. Maskot girişdə tortun şamlarını söndürür, sonra hər məhsulun köhnə qiymətini üfürür, qiymət düşür və yenisi gəlir.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>30</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:21</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Character</span><span lang="az">Personaj</span><span><span lang="en">The mascot rebuilt as an SVG rig traced from the brand image, so its arms, body and face can move.</span><span lang="az">Maskot brend şəklindən SVG skelet kimi yenidən çəkilib ki, qolları, bədəni və üzü hərəkət etsin.</span></span></li>
+              <li><span lang="en">Content</span><span lang="az">Məzmun</span><span><span lang="en">Campaign copy and product prices taken from the live campaign page (−70%, 16–18 October).</span><span lang="az">Kampaniya mətni və məhsul qiymətləri real kampaniya səhifəsindən götürülüb (−70%, 16–18 oktyabr).</span></span></li>
+              <li><span lang="en">Motion</span><span lang="az">Hərəkət</span><span><span lang="en">Brief, style guide and shot list first, then stills, critique and the final render.</span><span lang="az">Əvvəl brif, stil bələdçisi və kadr siyahısı, sonra kadr yoxlaması, tənqid və final render.</span></span></li>
+            </ul>
+            <div class="stack"><span>SVG rig</span><span>Canvas</span><span>Python audio</span><span>FFmpeg</span></div>
+          </div>
+        </article>
+
+        <!-- Kontakt campaign -->
+        <article class="case" id="kontakt-campaign" style="--c: var(--c-kontakt2)">
+          <div class="player v">
+            <video src="../media/kontakt-campaign.mp4" poster="../media/kontakt-campaign.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">Kontakt Home · <span lang="en">concept ad</span><span lang="az">konsept reklam</span></span>
+            <h3><span lang="en">The big campaign</span><span lang="az">Möhtəşəm kampaniya</span></h3>
+            <p class="desc">
+              <span lang="en">A longer campaign reel with the same mascot: an energetic opener, a product spotlight with feature callouts, and a closing offer of 18 months with no interest.</span>
+              <span lang="az">Eyni maskotla daha uzun kampaniya reklamı: enerjili giriş, xüsusiyyətləri ilə məhsul təqdimatı və sonda 18 ay faizsiz təklif.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>30</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:43</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Script</span><span lang="az">Ssenari</span><span><span lang="en">Hook, product section and call to action written for a vertical, sound-on feed.</span><span lang="az">Şaquli, səsli lent üçün hook, məhsul hissəsi və hərəkətə çağırış yazılıb.</span></span></li>
+              <li><span lang="en">Animation</span><span lang="az">Animasiya</span><span><span lang="en">Mascot, product cards and price badges animated in code, frame by frame.</span><span lang="az">Maskot, məhsul kartları və qiymət nişanları kodla, kadr-kadr animasiya olunub.</span></span></li>
+            </ul>
+            <div class="stack"><span>SVG</span><span>Canvas</span><span>ElevenLabs</span><span>FFmpeg</span></div>
+          </div>
+        </article>
+
+        <!-- ANQARD -->
+        <article class="case" id="anqard" style="--c: var(--c-anqard)">
+          <div class="player v">
+            <video src="../media/anqard-termo.mp4" poster="../media/anqard-termo.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <span class="tag eyebrow">ANQARD · <span lang="en">concept ad</span><span lang="az">konsept reklam</span></span>
+            <h3><span lang="en">From stone to termo aqlay</span><span lang="az">Daşdan termo aqlaya</span></h3>
+            <p class="desc">
+              <span lang="en">A 20-second reel for a maker of decorative facade elements. A map of Absheron zooms into the Old City, a stone carving opens from the pin, then a CNC gantry cuts the same pattern into foam and the details snap onto a Baku facade.</span>
+              <span lang="az">Dekorativ fasad elementləri istehsalçısı üçün 20 saniyəlik reklam. Abşeron xəritəsi İçərişəhərə yaxınlaşır, nöqtədən daş oyma açılır, sonra CNC robotu eyni naxışı penoplastda oyur və detallar Bakı binasının fasadına oturur.</span>
+            </p>
+            <dl class="specs">
+              <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1080×1920</dd></div>
+              <div><dt>FPS</dt><dd>30</dd></div>
+              <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>0:20</dd></div>
+            </dl>
+            <ul class="did">
+              <li><span lang="en">Map</span><span lang="az">Xəritə</span><span><span lang="en">Absheron coastline projected from longitude and latitude; the camera eases between pins and each pin opens into a scene card.</span><span lang="az">Abşeron sahil xətti coğrafi koordinatlardan proyeksiya edilib; kamera nöqtələr arasında hərəkət edir, hər nöqtə səhnə kartına açılır.</span></span></li>
+              <li><span lang="en">Carving</span><span lang="az">Oyma</span><span><span lang="en">One SVG ornament rendered twice: as weathered stone and as foam that a CNC gantry reveals row by row, with deterministic chips.</span><span lang="az">Bir SVG naxış iki dəfə çəkilib: köhnə daş kimi və CNC robotunun sətir-sətir açdığı penoplast kimi.</span></span></li>
+              <li><span lang="en">Sound</span><span lang="az">Səs</span><span><span lang="en">Azerbaijani voice-over in five takes, sound effects and music from ElevenLabs, mixed in FFmpeg with the music ducking under the voice.</span><span lang="az">Azərbaycanca səsləndirmə 5 hissədə, effektlər və musiqi ElevenLabs-da; FFmpeg ilə qarışdırılıb, diktor danışanda musiqi azalır.</span></span></li>
+            </ul>
+            <div class="stack"><span>Canvas</span><span>SVG</span><span>ElevenLabs</span><span>FFmpeg</span></div>
+          </div>
+        </article>
+
+        <!-- Kabrita -->
+        <article class="case wide" id="kabrita" style="--c: var(--c-kabrita)">
+          <div class="player h">
+            <video src="../media/kabrita.mp4" poster="../media/kabrita.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="tc">00:00:00</span>
+            <button class="snd" type="button"></button>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="info">
+            <div class="desc-col">
+              <span class="tag eyebrow">Kabrita · <span lang="en">concept explainer</span><span lang="az">konsept izah videosu</span></span>
+              <h3><span lang="en">A goat walks you through the range</span><span lang="az">Keçi məhsulları təqdim edir</span></h3>
+              <p class="desc">
+                <span lang="en">A 74-second explainer for goat-milk baby formula. A goat mascot introduces each stage of the range, with lip-sync driven by the voice-over and subtitles timed to every word.</span>
+                <span lang="az">Keçi südü əsaslı uşaq qidası üçün 74 saniyəlik izah videosu. Keçi maskot məhsulların hər mərhələsini təqdim edir; dodaq hərəkəti səsləndirməyə, altyazılar isə hər sözə uyğun vaxtlanıb.</span>
+              </p>
+              <dl class="specs">
+                <div><dt><span lang="en">Format</span><span lang="az">Format</span></dt><dd>1920×1080</dd></div>
+                <div><dt>FPS</dt><dd>30</dd></div>
+                <div><dt><span lang="en">Length</span><span lang="az">Müddət</span></dt><dd>1:14</dd></div>
+              </dl>
+            </div>
+            <div class="side-col">
+              <ul class="did">
+                <li><span lang="en">Lip-sync</span><span lang="az">Dodaq</span><span><span lang="en">Word timings pulled from ElevenLabs and turned into mouth shapes for the mascot.</span><span lang="az">Söz vaxtları ElevenLabs-dan alınıb və maskotun ağız formalarına çevrilib.</span></span></li>
+                <li><span lang="en">Scenes</span><span lang="az">Səhnələr</span><span><span lang="en">Five illustrated scenes, all drawn with SVG and canvas. No stock images or video model.</span><span lang="az">Beş illüstrasiyalı səhnə, hamısı SVG və canvas ilə çəkilib. Hazır şəkil və ya video modeli yoxdur.</span></span></li>
+                <li><span lang="en">Pipeline</span><span lang="az">Proses</span><span><span lang="en">Audio build script generates the timeline; Puppeteer captures frames; FFmpeg encodes.</span><span lang="az">Səs skripti zaman cədvəlini yaradır; Puppeteer kadrları çəkir; FFmpeg videonu yığır.</span></span></li>
+              </ul>
+              <div class="stack"><span>SVG</span><span>Canvas</span><span>ElevenLabs</span><span>Puppeteer</span><span>FFmpeg</span></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="block" id="process">
+      <div class="sec-head">
+        <h2><span lang="en">How a reel gets made</span><span lang="az">Reklam necə hazırlanır</span></h2>
+        <p><span lang="en">The same four steps behind every animation above.</span><span lang="az">Yuxarıdakı hər animasiyanın arxasındakı eyni dörd addım.</span></p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3><span lang="en">Brief</span><span lang="az">Brif</span></h3><p><span lang="en">Product, prices and brand assets gathered from the real campaign page and logo files.</span><span lang="az">Məhsul, qiymət və brend materialları real kampaniya səhifəsindən və loqo fayllarından toplanır.</span></p></li>
+        <li><span class="n">02</span><h3><span lang="en">Script &amp; voice</span><span lang="az">Ssenari və səs</span></h3><p><span lang="en">Second-by-second script, then Azerbaijani voice-over, music and sound effects in ElevenLabs.</span><span lang="az">Saniyə-saniyə ssenari, sonra ElevenLabs-da azərbaycanca səsləndirmə, musiqi və effektlər.</span></p></li>
+        <li><span class="n">03</span><h3><span lang="en">Code animation</span><span lang="az">Kodla animasiya</span></h3><p><span lang="en">One HTML file draws every frame from time alone, so any second can be previewed instantly.</span><span lang="az">Bir HTML faylı hər kadrı yalnız zamana görə çəkir, ona görə istənilən saniyəyə dərhal baxmaq olur.</span></p></li>
+        <li><span class="n">04</span><h3><span lang="en">Render</span><span lang="az">Render</span></h3><p><span lang="en">A headless browser captures each frame; FFmpeg encodes the MP4 with the mixed audio.</span><span lang="az">Brauzer hər kadrı çəkir; FFmpeg MP4-ü qarışdırılmış səslə birlikdə yığır.</span></p></li>
+      </ol>
+    </section>
+
+    <footer>
+      <span>© 2026 Hamid H.</span>
+      <span><span lang="en">Brand work marked as concept is self-initiated.</span><span lang="az">Konsept kimi qeyd olunan brend işləri müstəqil işlərdir.</span></span>
+    </footer>
+  </div>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // --- language ---
+  function setLang(l) {
+    root.dataset.lang = l;
+    root.lang = l;
+    $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    $$('.snd').forEach(paintSound);
+    try { localStorage.setItem('hh-lang', l); } catch (e) {}
+  }
+  $$('.seg button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let start = 'en';
+  try { start = localStorage.getItem('hh-lang') || start; } catch (e) {}
+  if (location.hash === '#az') start = 'az';
+
+  // --- timeline (real clip lengths, seconds) ---
+  const clips = [
+    { id: 'fasile', name: 'Fasilə', len: 62, c: 'var(--c-fasile)', img: '../media/fasile-plan.jpg' },
+    { id: 'hoffman', name: 'Hoffman Co', len: 44, c: 'var(--c-hoffman)', img: '../media/hoffman-co-vip.jpg' },
+    { id: 'hoffman-lift', name: 'Hoffman · Lift', len: 40, c: 'var(--c-hoffman)', img: '../media/hoffman-lift.jpg' },
+    { id: 'auksion-baki', name: 'Auksiondan Bakıya', len: 22, c: 'var(--c-qepik)', img: '../media/qepiyeqepik-auksion-baki.jpg' },
+    { id: 'qepiyeqepik', name: 'qəpiyəqəpik', len: 26, c: 'var(--c-qepik)', img: '../media/qepiyeqepik-faralar.jpg' },
+    { id: 'men-masinam', name: 'Mən maşınam', len: 30, c: 'var(--c-qepik)', img: '../media/qepiyeqepik-men-masinam.jpg' },
+    { id: 'travacco', name: 'Travacco', len: 40, c: 'var(--c-travacco)', img: '../media/travacco-explainer.jpg' },
+    { id: 'pasha', name: 'PASHA Travel', len: 15, c: 'var(--c-pasha)', img: '../media/pasha-belgrade.jpg' },
+    { id: 'kontakt-birthday', name: 'Kontakt · Birthday', len: 21, c: 'var(--c-kontakt)', img: '../media/kontakt-birthday.jpg' },
+    { id: 'kontakt-campaign', name: 'Kontakt · Campaign', len: 43, c: 'var(--c-kontakt2)', img: '../media/kontakt-campaign.jpg' },
+    { id: 'anqard', name: 'ANQARD', len: 20, c: 'var(--c-anqard)', img: '../media/anqard-termo.jpg' },
+    { id: 'kabrita', name: 'Kabrita', len: 74, c: 'var(--c-kabrita)', img: '../media/kabrita.jpg' },
+  ];
+  const total = clips.reduce((s, c) => s + c.len, 0);
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+  const track = document.getElementById('track');
+  clips.forEach(c => {
+    const a = document.createElement('a');
+    a.className = 'clip'; a.href = '#' + c.id;
+    a.style.flex = `${c.len} 1 0`; a.style.setProperty('--c', c.c);
+    a.innerHTML = `<img src="${c.img}" alt=""><b>${c.name} · ${fmt(c.len)}</b>`;
+    a.setAttribute('aria-label', `${c.name}, ${fmt(c.len)}`);
+    track.appendChild(a);
+  });
+  const ruler = document.getElementById('ruler');
+  for (let t = 0; t <= total; t += 30) {
+    const s = document.createElement('span');
+    s.textContent = fmt(t);
+    if (t % 60) s.className = 'minor';
+    s.style.left = (t / total * 100) + '%';
+    ruler.appendChild(s);
+  }
+
+  // --- players ---
+  const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+  const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+  function paintSound(btn) {
+    const v = btn.closest('.player').querySelector('video');
+    const az = root.dataset.lang === 'az';
+    const label = v.muted ? (az ? 'Səsi aç' : 'Sound on') : (az ? 'Səsi bağla' : 'Mute');
+    btn.innerHTML = (v.muted ? ICON_OFF : ICON_ON) + `<span>${label}</span>`;
+    btn.setAttribute('aria-label', label);
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const players = $$('.player');
+  players.forEach(p => {
+    const v = p.querySelector('video');
+    const btn = p.querySelector('.snd');
+    const tc = p.querySelector('.tc');
+    const bar = p.querySelector('.bar i');
+    btn.addEventListener('click', () => {
+      const turnOn = v.muted;
+      players.forEach(o => { const ov = o.querySelector('video'); ov.muted = true; paintSound(o.querySelector('.snd')); });
+      if (turnOn) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); }
+      paintSound(btn);
+    });
+    v.addEventListener('timeupdate', () => {
+      const t = v.currentTime, f = Math.floor((t % 1) * 30);
+      tc.textContent = `00:${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}:${String(f).padStart(2, '0')}`.slice(3);
+      if (v.duration) bar.style.width = (t / v.duration * 100) + '%';
+    });
+    paintSound(btn);
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      const v = e.target.querySelector('video');
+      if (e.isIntersecting && e.intersectionRatio >= 0.45) { if (!reduce || !v.muted) v.play().catch(() => {}); }
+      else if (!v.paused) { v.pause(); if (!v.muted) { v.muted = true; paintSound(e.target.querySelector('.snd')); } }
+    }), { threshold: [0, 0.45, 0.8] });
+    players.forEach(p => io.observe(p));
+  }
+
+  setLang(start);
+})();
+</script>
+</body>
+</html>
